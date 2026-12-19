@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141419">
+  <title>Players · HeadlessMC</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/players.css">
+  <script src="/controller.js" defer></script>
+  <script src="/inventory.js" defer></script>
+  <script src="/players.js" defer></script>
+</head>
+<body class="player-app">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="player-shell" id="workspace" hidden>
+    <aside class="player-rail">
+      <a class="player-brand" href="#players"><span aria-hidden="true">›_</span> HeadlessMC</a>
+      <nav aria-label="Workspace"><a href="#players">Players</a><a href="#visitors">Visitors</a><a href="#inventory">Inventory</a><a href="#scripts">Scripts</a><a href="#account">Account</a></nav>
+      <button type="button" class="quiet" id="logout">Sign out</button>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="player-top"><span id="location-label">Players</span><span id="connection-state" role="status"></span></header>
+      <div class="player-content">
+        <ul id="player-detected" class="player-detected" aria-label="Player detections" hidden></ul>
+        <p id="player-detected-announcement" class="visually-hidden" role="status"></p>
+        <section id="players-page" aria-labelledby="players-title">
+          <header class="workspace-title"><div><h1 id="players-title">Players</h1><p class="muted">Manage your HeadlessMC clients.</p></div><button id="add-client" class="primary" type="button">Add client</button></header>
+          <div class="player-grid">
+            <section class="player-panel roster" aria-labelledby="roster-title"><header><h2 id="roster-title">Clients</h2><span class="muted" id="roster-count"></span></header><ul id="roster"></ul></section>
+            <section class="player-panel client-detail" aria-labelledby="active-client-title">
+              <header><div><h2 id="active-client-title">Choose a client</h2><p class="muted" id="active-profile"></p></div><span id="active-state" class="status" hidden></span></header>
+              <div class="player-controls" id="client-controls" hidden>
+                <button id="start-client" type="button" class="primary">Start client</button><button id="stop-client" type="button">Stop client</button><button id="open-controls" type="button" aria-haspopup="dialog">Controls &amp; scripts</button><button id="respawn-client" type="button">Respawn</button><button id="disconnect-client" type="button">Disconnect</button>
+              </div>
+              <p id="client-recovery" class="client-recovery" role="status" hidden></p>
+              <div class="client-facts"><div><span>Host</span><strong id="host-address">—</strong></div><div><span>Position</span><strong id="client-position">—</strong></div></div>
+              <form id="command-form" class="client-command" aria-labelledby="command-title" hidden>
+                <label id="command-title" for="command-input">Minecraft command or chat</label>
+                <div class="command-row">
+                  <input id="command-input" name="command" type="text" maxlength="256" placeholder="/help or Hello" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="command-hint">
+                  <button id="send-command" class="primary" type="submit">Send</button>
+                </div>
+                <p id="command-hint" class="muted">Start with / to run a Minecraft command. Other text is sent as chat.</p>
+                <p id="command-status" class="muted" role="status"></p>
+              </form>
+              <section class="radar-section" aria-labelledby="radar-title">
+                <div class="radar-header"><h3 id="radar-title">Entity radar</h3><select id="radar-filter" aria-label="Filter radar entities"><option value="all">All entities</option><option value="player">Players</option><option value="hostile">Hostile</option><option value="animal">Animals</option><option value="other">Other entities</option></select></div>
+                <div class="radar-grid"><canvas id="entity-plot" width="280" height="280" aria-label="North-up radar"></canvas><div><p class="muted" id="radar-description">Start a client to scan nearby entities.</p><ul id="entity-list" aria-label="Nearby entities"></ul></div></div>
+              </section>
+            </section>
+            <section class="player-panel activity" aria-labelledby="activity-title"><header><h2 id="activity-title">Client logs</h2></header><ol id="activity-list"></ol></section>
+          </div>
+        </section>
+        <section id="visitors-page" aria-labelledby="visitors-title" hidden>
+          <header class="workspace-title">
+            <div><h1 id="visitors-title">Visitor console</h1><p class="muted">Players observed within 32 blocks of a client.</p></div>
+            <span id="visitor-window" class="muted"></span>
+          </header>
+          <div class="visitor-layout">
+            <section class="player-panel visitor-panel" aria-labelledby="visitor-list-title">
+              <header><h2 id="visitor-list-title">Visitors</h2><span id="visitor-count" class="muted"></span></header>
+              <ul id="visitor-list" class="visitor-list" aria-label="Players observed in the last 7 days"></ul>
+            </section>
+            <section class="player-panel visitor-panel" aria-labelledby="visit-log-title">
+              <header><h2 id="visit-log-title">Visit console</h2><span id="visit-count" class="muted"></span></header>
+              <ol id="visit-log" class="visit-log" aria-label="Recorded visits from the last 7 days"></ol>
+            </section>
+          </div>
+          <p class="muted visitor-note">Only usernames and observation times are stored. Visits older than 7 days are removed automatically.</p>
+        </section>
+        <section id="inventory-page" aria-labelledby="inventory-title" hidden>
+          <header class="workspace-title"><div><h1 id="inventory-title">Inventory</h1><p class="muted" id="inventory-client"></p></div><button id="inventory-screen" class="primary" type="button" disabled>Open inventory</button></header>
+          <section id="inventory-board" class="player-panel inventory-board" aria-label="Minecraft inventory">
+            <header class="inventory-toolbar">
+              <div id="inventory-cursor" class="inventory-cursor" aria-live="polite">Cursor empty</div>
+              <label class="inventory-mode">Slot action
+                <select id="inventory-action"><option value="click">Pick up or place</option><option value="split">Split stack</option><option value="quick">Quick move</option><option value="select">Select hotbar</option></select>
+              </label>
+            </header>
+            <div class="inventory-layout">
+              <section aria-labelledby="equipment-title"><h2 id="equipment-title">Equipment</h2><div id="equipment-slots" class="inventory-equipment"></div></section>
+              <section aria-labelledby="craft-title"><h2 id="craft-title">Crafting</h2><div id="craft-slots" class="inventory-craft"></div></section>
+              <section class="inventory-wide" aria-labelledby="storage-title"><h2 id="storage-title">Storage</h2><div id="storage-slots" class="inventory-grid"></div></section>
+              <section class="inventory-wide" aria-labelledby="hotbar-title"><h2 id="hotbar-title">Hotbar</h2><div id="hotbar-slots" class="inventory-grid"></div></section>
+            </div>
+            <p id="inventory-inspect" class="muted inventory-inspect" hidden></p>
+            <p id="inventory-hint" class="muted inventory-hint">Open the Minecraft inventory to move items.</p>
+          </section>
+          <p id="inventory-status" class="muted" role="status"></p>
+        </section>
+        <section id="scripts-page" aria-labelledby="scripts-title" hidden>
+          <header class="workspace-title"><div><h1 id="scripts-title">Scripts</h1><p class="muted">Play a sequence or keep a control held.</p></div><label>Client <select id="script-client"></select></label></header>
+          <div class="script-layout">
+            <section class="player-panel" aria-labelledby="hold-title">
+              <header><h2 id="hold-title">Hold Attack + Use</h2><button id="hold-toggle" class="hold-switch" type="button" role="switch" aria-checked="false" aria-label="Hold Attack and Use" disabled><span aria-hidden="true"></span></button></header>
+              <p id="hold-status" role="status" class="muted">Start a client to use this hold.</p>
+              <div class="mining-controls">
+                <div class="mining-title"><h3>Mining hold</h3><button id="mine-toggle" class="hold-switch" type="button" role="switch" aria-checked="false" aria-label="Hold Attack for mining" disabled><span aria-hidden="true"></span></button></div>
+                <p class="muted" id="aim-status" role="status">Aim data is unavailable.</p>
+                <div class="actions"><button id="aim-down" type="button" disabled>Look down</button><button id="aim-level" type="button" disabled>Look level</button></div>
+              </div>
+            </section>
+            <section class="player-panel" aria-labelledby="sequence-title"><header><h2 id="sequence-title">Sequence editor</h2></header><div id="script-editor"></div></section>
+          </div>
+        </section>
+        <section id="account-page" aria-labelledby="account-title" hidden>
+          <header class="workspace-title"><div><h1 id="account-title">Account</h1><p class="muted">Connect the Microsoft account used by your clients.</p></div></header>
+          <section class="player-panel account-panel"><header><h2>Minecraft sign-in</h2><span id="account-status" class="status"></span></header>
+            <p id="account-message" class="muted"></p><div id="account-device" hidden><code id="device-code" class="device-code"></code><a id="device-link" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer">Open Microsoft sign-in</a></div>
+            <div class="actions"><button id="microsoft-login" type="button" class="primary">Sign in with Microsoft</button><button id="microsoft-refresh" type="button">Refresh session</button></div>
+          </section>
+        </section>
+        <p id="workspace-message" role="status" class="muted"></p>
+      </div>
+    </main>
+  </div>
+  <section class="screen" id="loading" role="status">Loading dashboard…</section>
+  <section class="screen" id="sign-in" hidden><form id="login-form" class="panel sign-in-panel"><h1>HeadlessMC</h1><label for="password">Dashboard password</label><input id="password" type="password" autocomplete="current-password" required><button type="submit" class="primary">Sign in</button><p id="login-error" role="alert"></p></form></section>
+  <dialog id="client-dialog" aria-labelledby="add-title"><form id="add-form"><h2 id="add-title">Add client</h2><label>Name<input name="name" required maxlength="48"></label><label>Approved HeadlessMC profile<input name="profile" required maxlength="64" pattern="[A-Za-z0-9_][A-Za-z0-9_.\-]{0,63}" spellcheck="false"></label><p id="add-error" role="alert"></p><div class="actions"><button type="button" id="cancel-add">Cancel</button><button type="submit" class="primary">Add client</button></div></form></dialog>
+</body>
+</html>

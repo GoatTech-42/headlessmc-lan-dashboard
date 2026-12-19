@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121315">
+  <title>HeadlessMC Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/controller.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="shell" class="shell" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">›_</span><div>HeadlessMC<small>LAN workspace</small></div></div>
+      <button type="button" id="nav-close" class="mobile quiet">Close menu</button>
+      <nav id="nav" aria-label="Dashboard">
+        <a href="#servers" data-page="servers"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="4" rx="1"/><rect x="2.5" y="9.5" width="11" height="4" rx="1"/><path d="M5 4.5h.5M5 11.5h.5"/></svg>Servers</a>
+        <a href="#clients" data-page="clients"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.5"/><path d="M6 14h4m-2-3v3"/></svg>Clients</a>
+        <a href="#account" data-page="account"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="2.5"/><path d="M3 13.5V13a5 4 0 0 1 10 0v.5"/></svg>Account</a>
+        <a href="#backups" data-page="backups"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="3" rx=".75"/><path d="M3 6v6.5a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V6M6 9h4"/></svg>Backups</a>
+        <a href="#settings" data-page="settings"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11m-11 4h11m-11 4h11M6 2.5v3m4 1v3m-5 1v3"/></svg>Settings</a>
+      </nav>
+      <div class="sidebar-bottom"><button id="palette-open" class="quiet palette-trigger"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.75" cy="6.75" r="3.75"/><path d="m9.5 9.5 3.5 3.5"/></svg>Command palette</span><kbd>Ctrl K</kbd></button></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="mobile quiet" id="nav-open" aria-controls="sidebar" aria-expanded="false">Menu</button>
+        <span id="breadcrumb">Servers</span>
+        <span class="preview-indicator" id="preview-indicator" hidden>Preview · sample data</span>
+        <span id="connection" class="connection" role="status">Connecting…</span>
+      </header>
+      <main id="main" tabindex="-1">
+        <section id="server-page" hidden>
+          <div class="heading-row">
+            <div class="server-identity"><div class="server-title"><h1 id="server-name">Servers</h1><span id="server-state" class="status" hidden></span></div><p id="server-meta" class="muted" hidden></p></div>
+            <div class="actions"><button id="copy-address"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.4"/><path d="M10 5V3.8A.8.8 0 0 0 9.2 3H3.8a.8.8 0 0 0-.8.8v5.4c0 .4.4.8.8.8H5"/></svg>Copy address</button><button id="inspect" aria-controls="inspector" aria-expanded="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.2"/><path d="M9.5 3v10"/></svg>Inspector</button><button id="new-server" class="primary"><span class="plus" aria-hidden="true">+</span>New server</button></div>
+          </div>
+          <div class="server-toolbar" id="server-toolbar" hidden>
+            <label for="server-select">Server</label><select id="server-select" name="server"></select>
+            <div class="lifecycle" role="group" aria-label="Server lifecycle"><button data-server-action="start">Start</button><button data-server-action="stop">Stop</button><button data-server-action="restart">Restart</button></div>
+            <button id="eula-open" class="primary" hidden>Review EULA</button>
+          </div>
+          <div id="server-empty" class="empty panel" hidden><h2>Add your first server</h2><p>Create a server, review the Minecraft EULA, then start it from this dashboard.</p></div>
+          <div id="server-grid" class="server-grid" hidden>
+            <section class="panel console-panel" aria-labelledby="console-heading">
+              <header class="panel-head"><div class="console-title"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 4 4 4-4 4m5 0h5"/></svg><h2 id="console-heading">Console</h2><span id="console-filter-count" class="muted" role="status"></span></div><label class="console-search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.75" cy="6.75" r="3.5"/><path d="m9.3 9.3 3.2 3.2"/></svg><span class="visually-hidden">Search console</span><input id="search-console" type="search" autocomplete="off" placeholder="Search logs…"></label></header>
+              <div id="console" class="console" tabindex="0" role="region" aria-label="Minecraft server console"></div>
+              <footer class="console-footer"><form id="command-form" class="command-form"><span class="prompt-mark" aria-hidden="true">›</span><label class="visually-hidden" for="command">Minecraft command</label><input id="command" name="command" list="completions" autocomplete="off" spellcheck="false" placeholder="Type a command…" maxlength="512" required><datalist id="completions"></datalist><button class="primary" type="submit">Send <span aria-hidden="true">↵</span></button></form><div class="console-footnote"><span id="console-history">↑ ↓ <span>Command history</span></span><button type="button" class="quiet follow-button" id="jump-latest" hidden>Jump to latest <span aria-hidden="true">↓</span></button></div></footer>
+            </section>
+            <aside id="inspector" class="panel inspector" aria-labelledby="inspector-title" tabindex="-1">
+              <header class="panel-head"><h2 id="inspector-title">Inspector</h2><button id="hide-inspector" class="quiet" type="button">Hide</button></header>
+              <dl class="metrics" id="metrics"></dl>
+              <div class="inspector-actions"><button id="players-open">Manage players</button><button id="radar-open">Entity radar</button></div>
+            </aside>
+          </div>
+        </section>
+        <section id="other-page" hidden></section>
+      </main>
+    </div>
+  </div>
+  <button id="scrim" class="scrim" aria-label="Close overlay" hidden tabindex="-1"></button>
+  <section class="screen" id="loading" role="status">Loading dashboard…</section>
+  <section class="screen" id="sign-in" hidden>
+    <form class="panel sign-in-panel" id="login-form">
+      <div class="brand-mark" aria-hidden="true">›_</div>
+      <h1>Sign in</h1><p class="muted" id="login-description">Enter the password set on the dashboard host.</p>
+      <label for="password">Dashboard password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p role="alert" id="login-error" hidden></p><button type="submit" class="primary">Sign in</button>
+    </form>
+  </section>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+</body>
+</html>

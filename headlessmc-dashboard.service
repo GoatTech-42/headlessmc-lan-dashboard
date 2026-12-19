@@ -1,0 +1,27 @@
+[Unit]
+Description=HeadlessMC LAN dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hmc-dashboard
+Group=hmc-dashboard
+WorkingDirectory=/opt/headlessmc-dashboard
+Environment=HEADLESS_DASHBOARD_CONFIG=/etc/headlessmc-dashboard.json
+Environment=HEADLESS_DASHBOARD_DATA=/var/lib/headlessmc-dashboard
+ExecStart=/usr/bin/node /opt/headlessmc-dashboard/server.mjs
+StateDirectory=headlessmc-dashboard
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+KillMode=mixed
+TimeoutStopSec=90s
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

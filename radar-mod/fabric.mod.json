@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"hmc_dashboard_radar","version":"1.0.0","name":"HeadlessMC Dashboard Client","environment":"client","entrypoints":{"client":["local.hmc.Radar"]},"depends":{"fabricloader":">=0.20.1","minecraft":"1.21.11","java":">=21","headlessmc":"3.0.1"}}

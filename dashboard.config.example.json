@@ -1,0 +1,17 @@
+{
+  "bind": "127.0.0.1",
+  "port": 8080,
+  "lanAddress": "127.0.0.1",
+  "lanCidr": null,
+  "allowLanHttp": false,
+  "clientWorkspace": true,
+  "tls": null,
+  "playerName": "",
+  "launcher": null,
+  "clientProfiles": [],
+  "clientServer": "127.0.0.1:25565",
+  "clientController": null,
+  "java": null,
+  "artifacts": [],
+  "backupIntervalMinutes": 1440
+}

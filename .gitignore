@@ -1,0 +1,14 @@
+node_modules/
+.dashboard-data/
+dashboard.config.json
+runtime/
+/state/
+.env
+.env.*
+!.env.example
+.npmrc
+dashboard-password.json
+*.key
+*.pem
+*.p12
+*.pfx
