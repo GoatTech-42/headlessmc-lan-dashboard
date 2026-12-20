@@ -50,7 +50,8 @@ public final class Radar implements ClientModInitializer {
         var accessibilityOnboarding = Class.forName("net.minecraft.class_8032");
         var overlayField = clientClass.getDeclaredField("field_18175");
         overlayField.setAccessible(true);
-        var cooldownField = clientClass.getField("field_1771");
+        var cooldownField = clientClass.getDeclaredField("field_1771");
+        cooldownField.setAccessible(true);
         var usingItem = playerField.getType().getMethod("method_6115");
         var getEntities = worldField.getType().getMethod("method_18112");
         var invisible = entityClass.getMethod("method_5767");
